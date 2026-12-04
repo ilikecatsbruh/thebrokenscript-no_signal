@@ -1,0 +1,20 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.80'
+}
+version = project.mod_version
+group = project.mod_group_id
+base { archivesName = project.mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = project.neo_version
+    runs {
+        client { client(); gameDirectory = project.file('run') }
+        server { server(); gameDirectory = project.file('run'); programArgument '--nogui' }
+    }
+    mods { no_signal { sourceSet sourceSets.main } }
+}
+tasks.withType(ProcessResources).configureEach {
+    inputs.properties([mod_id: mod_id, mod_name: mod_name, mod_version: mod_version])
+    filesMatching(['META-INF/neoforge.mods.toml']) { expand([mod_id: mod_id, mod_name: mod_name, mod_version: mod_version]) }
+}
