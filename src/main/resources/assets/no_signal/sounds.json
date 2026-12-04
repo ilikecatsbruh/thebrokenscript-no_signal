@@ -1,0 +1,4 @@
+{
+  "signal_broadcast": { "sounds": [{ "name": "no_signal:signal_broadcast", "stream": true }] },
+  "backrooms_echo": { "sounds": [{ "name": "no_signal:backrooms_echo", "stream": true }] }
+}
